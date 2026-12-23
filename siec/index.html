@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Ferramentas SIEC · Semana 1</title>
+<style>
+:root{--navy:#0B1F3A;--navy2:#132B4F;--ouro:#C89B3C;--ouro2:#E0BC6B;--gelo:#F5F3EE;--texto:#1D2B40;--suave:#526077;--linha:#D9D3C5;--papel:#FFFDF8;--ouroesc:#80590F}
+*{box-sizing:border-box}body{margin:0;background:var(--gelo);color:var(--texto);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:var(--gelo);border-bottom:5px solid var(--ouro)}
+.w{max-width:920px;margin:0 auto;padding-left:18px;padding-right:18px}
+header .w{padding-top:26px;padding-bottom:22px}header b{color:var(--ouro);font-size:26px}header h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:10px 0 6px}header p{margin:0;color:#D5DBE6;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--navy2)}nav .w{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav button{flex:0 0 auto;border:0;border-radius:8px;background:transparent;color:#E6EAF1;font:600 16px/1.2 inherit;font-family:inherit;padding:12px 14px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ouro);color:var(--navy)}
+main{padding-top:26px;padding-bottom:70px}h2{color:var(--navy);font-size:26px;margin:0 0 6px;line-height:1.25}.intro{margin:0 0 22px;color:var(--suave);max-width:66ch}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 4px;color:var(--navy);font-size:19px}.dica{margin:0 0 12px;color:var(--suave);font-size:16px}
+label{display:block;font-weight:600;margin:12px 0 5px}input[type=text],input[type=date],textarea,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #A9B0BC;border-radius:9px;padding:11px 12px}
+textarea{min-height:84px;resize:vertical}:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.par{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}.par:last-child{border:0}.par .r{text-align:right}
+.esc{display:flex;gap:4px}.esc label{margin:0;cursor:pointer}.esc input{position:absolute;opacity:0}.esc span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #A9B0BC;font-weight:700;background:#fff}
+.esc input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--ouro2)}.esc input:focus-visible+span{outline:3px solid var(--ouro);outline-offset:2px}
+@media(max-width:640px){.par{grid-template-columns:1fr 1fr;gap:8px}.par .esc{grid-column:1/-1;grid-row:2;justify-content:space-between}}
+.res{background:var(--navy);color:var(--gelo);border-radius:14px;padding:18px 20px;margin-bottom:16px}.res b{color:var(--ouro2)}.res p{margin:4px 0}
+.sel{display:inline-block;margin-top:10px;border-radius:8px;padding:7px 12px;font-weight:700;background:#E9E4D7;color:var(--navy)}.sel.q1{background:#9C2B1B;color:#fff}.sel.q2{background:var(--navy);color:var(--ouro2)}.sel.q3{background:var(--ouro2);color:var(--navy)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bt{border:0;border-radius:10px;padding:13px 18px;min-height:48px;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer;background:var(--navy);color:var(--gelo)}.bt.o{background:var(--ouro);color:var(--navy)}.bt.s{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.aviso{font-size:15px;color:var(--suave);margin-top:18px}#msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s}#msg.on{opacity:1}
+[hidden]{display:none!important}.imp{display:none}
+@media print{nav,.acoes,.aviso,#msg{display:none!important}body{background:#fff;font-size:12pt}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.res,.sel,.esc span{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}textarea,input,select{border:0!important;border-bottom:1px solid #999!important;border-radius:0!important;padding:4px 0!important}textarea{display:none}.imp{display:block;white-space:pre-wrap;border-bottom:1px solid #999;min-height:22px}@page{margin:14mm}}
+</style></head><body>
+<header><div class="w"><b>AEC</b> · Mentoria SIEC<h1>Ferramentas da Semana 1</h1><p>Use com situações reais do seu condomínio. O que você escreve fica salvo neste aparelho, e no final você guarda em PDF.</p></div></header>
+<nav aria-label="Ferramentas"><div class="w" role="tablist">
+<button role="tab" data-t="bussola">Bússola Legal</button><button role="tab" data-t="auto">Autodiagnóstico</button><button role="tab" data-t="inv">Inventário de Incêndios</button><button role="tab" data-t="missao">Missão da semana</button></div></nav>
+<main class="w">
+<div class="card"><div class="g2"><div><label for="nome">Seu nome</label><input type="text" id="nome" data-k="nome" autocomplete="name"></div><div><label for="cond">Condomínio</label><input type="text" id="cond" data-k="cond" placeholder="ou “estudo de caso”"></div></div></div>
+
+<section id="bussola"><h2>Bússola Legal</h2><p class="intro">Quatro perguntas antes de decidir. Responda com a convenção e o regimento na mão.</p>
+<div class="card"><label for="b0">O que está acontecendo? (só fatos)</label><textarea id="b0" data-k="b0"></textarea><label for="b00">Que decisão você precisa tomar?</label><textarea id="b00" data-k="b00"></textarea></div>
+<div class="card"><h3>1. O que a lei determina?</h3><p class="dica">Código Civil e normas do assunto. Se não souber, escreva “preciso verificar”.</p><textarea aria-label="O que a lei determina?" data-k="b1"></textarea></div>
+<div class="card"><h3>2. O que dizem a convenção e o regimento?</h3><p class="dica">Anote o artigo ou a cláusula.</p><textarea aria-label="O que dizem a convenção e o regimento?" data-k="b2"></textarea></div>
+<div class="card"><h3>3. Eu posso decidir ou é da assembleia?</h3><p class="dica">Se for da assembleia, qual é o quórum?</p><select aria-label="Quem decide" data-k="b3s"><option value="">Escolha</option><option>Posso decidir como síndico</option><option>Depende da assembleia</option><option>Preciso verificar</option></select><textarea aria-label="Explique quem decide" data-k="b3" style="margin-top:10px"></textarea></div>
+<div class="card"><h3>4. Preciso de um especialista?</h3><p class="dica">Advogado, engenheiro, contador, técnico.</p><textarea aria-label="Preciso de um especialista?" data-k="b4"></textarea></div>
+<div class="res" id="bres" aria-live="polite"></div>
+<div class="card"><h3>Próximo passo</h3><div class="g2"><div><label for="b5">O que será feito</label><input type="text" id="b5" data-k="b5"></div><div><label for="b6">Quem faz</label><input type="text" id="b6" data-k="b6"></div></div><label for="b7">Até quando</label><input type="date" id="b7" data-k="b7"></div></section>
+
+<section id="auto" hidden><h2>Autodiagnóstico: reativo ou líder?</h2><p class="intro">Marque onde você está hoje. 1 é o comportamento da esquerda e 5 é o da direita. Responda sem se julgar.</p><div class="card" id="pares"></div><div class="res" id="ares" aria-live="polite"></div>
+<div class="card"><label for="a1">Qual comportamento você vai mudar nesta semana? (só um)</label><select id="a1" data-k="a1"></select><label for="a2">O que você vai fazer de diferente, na prática?</label><textarea id="a2" data-k="a2"></textarea></div>
+<div class="card"><h3>Um caso real pelo método</h3><label for="v1">Ver: qual é o fato?</label><textarea id="v1" data-k="v1"></textarea><label for="v2">Entender: quem está envolvido e o que cada um precisa?</label><textarea id="v2" data-k="v2"></textarea><label for="v3">Resolver: quais são as alternativas e quem pode decidir?</label><textarea id="v3" data-k="v3"></textarea><label for="v4">Fazer: quem, até quando e como comunicar?</label><textarea id="v4" data-k="v4"></textarea></div></section>
+
+<section id="inv" hidden><h2>Inventário de Incêndios</h2><p class="intro">Liste os cinco problemas que mais ocupam o seu tempo. A ferramenta mostra a prioridade pelo impacto e pela urgência.</p><div class="res" id="ires" aria-live="polite"></div><div id="incs"></div>
+<div class="card"><label for="i9">Qual deles você vai resolver na raiz primeiro?</label><input type="text" id="i9" data-k="i9"></div></section>
+
+<section id="missao" hidden><h2>Missão da semana</h2><p class="intro">Escolha algo que você normalmente faria sozinho. Desta vez, lidere.</p>
+<div class="card"><label for="m0">Situação escolhida</label><textarea id="m0" data-k="m0"></textarea><label for="m1">Resultado esperado: como fica quando estiver pronto?</label><textarea id="m1" data-k="m1"></textarea><div class="g2"><div><label for="m2">Quem executa</label><input type="text" id="m2" data-k="m2"></div><div><label for="m3">Prazo combinado</label><input type="date" id="m3" data-k="m3"></div></div><label for="m4">Como você vai acompanhar, sem fazer no lugar?</label><textarea id="m4" data-k="m4"></textarea></div>
+<div class="card"><h3>Depois do prazo</h3><label for="m5">O que funcionou e o que você mudaria?</label><textarea id="m5" data-k="m5"></textarea><label for="m6">O que mudou quando você parou de fazer e começou a liderar?</label><textarea id="m6" data-k="m6"></textarea></div></section>
+
+<div class="acoes"><button class="bt o" id="pdf">Salvar em PDF</button><button class="bt" id="mail">Enviar ao mentor por e-mail</button><button class="bt s" id="copiar">Copiar respostas</button><button class="bt s" id="limpar">Limpar esta ferramenta</button></div>
+<p class="aviso">Suas respostas não são enviadas para nenhum lugar, a não ser que você mesmo envie. Não escreva nome de morador, CPF ou telefone: use só o número da unidade. Conteúdo educativo; em caso de dúvida jurídica ou técnica, consulte um profissional.</p>
+</main><div id="msg" role="status"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PARES=[["Apago incêndios","Defino prioridades"],["Respondo no impulso","Analiso antes de responder"],["Centralizo tudo","Defino responsáveis"],["Cobro sem método","Acompanho o combinado"],["Trabalho de memória","Registro"],["Comunico depois do problema","Comunico antes"]];
+const Q=["Isso precisa mesmo de mim?","Devo executar ou acompanhar?","Quem é o responsável? (nome)","Existe um processo escrito?"];
+const CAUSA=["Falta de processo","Falta de comunicação","Falta de responsável","Falta de prevenção"];
+$('#pares').innerHTML=PARES.map((p,i)=>`<div class="par" role="radiogroup" aria-label="${p[0]} ou ${p[1]}"><span>${p[0]}</span><div class="esc">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="p${i}" value="${n}" data-k="p${i}" aria-label="${n} de 5"><span>${n}</span></label>`).join('')}</div><span class="r">${p[1]}</span></div>`).join('');
+$('#a1').innerHTML='<option value="">Escolha</option>'+PARES.map(p=>`<option>${p[1]}</option>`).join('');
+$('#incs').innerHTML=[1,2,3,4,5].map(n=>{const o=l=>'<option value="">Escolha</option>'+l.map(x=>`<option>${x}</option>`).join('');return `<div class="card inc" data-n="${n}"><h3>Incêndio ${n}</h3><label for="t${n}">Qual é o problema?</label><input type="text" id="t${n}" data-k="t${n}"><div class="g2"><div><label for="im${n}">Impacto</label><select id="im${n}" data-k="im${n}">${o(["Alto","Baixo"])}</select></div><div><label for="ur${n}">Urgência</label><select id="ur${n}" data-k="ur${n}">${o(["Alta","Baixa"])}</select></div></div><span class="sel" hidden></span>${Q.map((q,j)=>`<label for="q${n}${j}">${q}</label><input type="text" id="q${n}${j}" data-k="q${n}${j}">`).join('')}<label for="ca${n}">Por que continua voltando?</label><select id="ca${n}" data-k="ca${n}">${o(CAUSA)}</select></div>`}).join('');
+$$('textarea').forEach(t=>{const d=document.createElement('div');d.className='imp';t.after(d)});
+const K='siec-s1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const campos=()=>$$('[data-k]');
+const por=()=>campos().forEach(c=>{const v=S[c.dataset.k]??'';if(c.type==='radio')c.checked=c.value===v;else c.value=v});
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const quad=(i,u)=>i&&u?(i==='Alto'?(u==='Alta'?['q1','Fazer agora']:['q2','Planejar com data']):(u==='Alta'?['q3','Delegar ou responder rápido']:['q4','Agrupar ou deixar na fila'])):null;
+function calc(){
+ $$('textarea').forEach(t=>t.nextElementSibling.textContent=t.value);
+ const falta=[1,2,3,4].filter(n=>!(S['b'+n]||(n===3&&S.b3s))).length,ver=['b1','b2','b3','b4'].some(k=>/verificar/i.test(S[k]||''))||S.b3s==='Preciso verificar';
+ $('#bres').innerHTML='<p><b>Leitura da Bússola</b></p><p>'+(falta?`Faltam ${falta} ${falta>1?'perguntas':'pergunta'}. Ainda não decida.`:ver?'Existe um ponto para verificar. Confirme antes de decidir.':S.b3s==='Depende da assembleia'?'O caminho é a assembleia: coloque o assunto na pauta e confirme o quórum.':'As quatro perguntas foram respondidas. Defina o próximo passo e registre.')+'</p>';
+ const n=PARES.map((_,i)=>+S['p'+i]||0),ok=n.filter(Boolean);
+ if(ok.length<PARES.length)$('#ares').innerHTML=`<p><b>Seu resultado</b></p><p>Marque os ${PARES.length} comportamentos para ver. Faltam ${PARES.length-ok.length}.</p>`;
+ else{const t=n.reduce((a,b)=>a+b),mn=Math.min(...n),piores=PARES.filter((_,i)=>n[i]===mn).map(p=>p[1].toLowerCase());$('#ares').innerHTML=`<p><b>${t} de ${PARES.length*5} pontos.</b> ${t<=14?'Hoje você está mais no modo reativo.':t<=22?'Você está em transição: parte da rotina já tem método.':'Você já lidera com método na maior parte do tempo.'}</p><p>Onde há mais espaço para crescer: ${piores.slice(0,2).join(' e ')}.</p>`}
+ const c={q1:0,q2:0,q3:0,q4:0};$$('.inc').forEach(d=>{const i=d.dataset.n,r=quad(S['im'+i],S['ur'+i]),e=$('.sel',d);e.hidden=!r;if(r){e.className='sel '+r[0];e.textContent=r[1];c[r[0]]++}});
+ const tot=c.q1+c.q2+c.q3+c.q4,cs={};[1,2,3,4,5].forEach(i=>{const x=S['ca'+i];if(x)cs[x]=(cs[x]||0)+1});const top=Object.entries(cs).sort((a,b)=>b[1]-a[1])[0];
+ $('#ires').innerHTML=tot?`<p><b>Fazer agora:</b> ${c.q1} · <b>Planejar:</b> ${c.q2} · <b>Delegar:</b> ${c.q3} · <b>Agrupar:</b> ${c.q4}</p>`+(top&&top[1]>1?`<p>A causa que mais se repete: <b>${top[0].toLowerCase()}</b>. Comece por ela.</p>`:''):'<p><b>Prioridades</b></p><p>Escolha o impacto e a urgência de cada incêndio.</p>';
+}
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;S[k]=e.target.value;guarda();calc()});
+const abre=t=>{$$('main>section').forEach(s=>s.hidden=s.id!==t);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))};
+$$('nav button').forEach(b=>b.onclick=()=>{abre(b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}scrollTo(0,0)});
+const atual=()=>$('main>section:not([hidden])');
+const msg=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2600)};
+function texto(){const s=atual(),L=[$('h2',s).textContent,'Nome: '+(S.nome||''),'Condomínio: '+(S.cond||''),''];
+ if(s.id==='auto')PARES.forEach((p,i)=>L.push(`${p[0]} (1) a ${p[1]} (5): ${S['p'+i]||'-'}`));
+ $$('[data-k]',s).forEach(c=>{if(c.type==='radio'||!c.value)return;const card=c.closest('.inc');const l=(c.id&&$(`label[for="${c.id}"]`)?.textContent)||c.getAttribute('aria-label');L.push((card?`[${card.dataset.n}] `:'')+l+' '+c.value)});
+ const r=$('.res',s);if(r)L.push('',r.innerText);return L.join('\n')}
+$('#pdf').onclick=()=>{calc();print()};
+$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());msg('Respostas copiadas')}catch(e){msg('Não foi possível copiar. Use Salvar em PDF.')}};
+$('#mail').onclick=()=>{location.href='mailto:contato@aeccondominial.com.br?subject='+encodeURIComponent('Mentoria SIEC · Semana 1 · '+$('h2',atual()).textContent+(S.nome?' · '+S.nome:''))+'&body='+encodeURIComponent(texto().slice(0,1800))};
+let arm=0;$('#limpar').onclick=e=>{const b=e.currentTarget;if(!arm){arm=1;b.textContent='Toque de novo para apagar';setTimeout(()=>{arm=0;b.textContent='Limpar esta ferramenta'},3500);return}arm=0;b.textContent='Limpar esta ferramenta';$$('[data-k]',atual()).forEach(c=>delete S[c.dataset.k]);guarda();por();calc();msg('Ferramenta limpa')};
+por();calc();const h=location.hash.slice(1);abre(['bussola','auto','inv','missao'].includes(h)?h:'bussola');
+</script></body></html>
