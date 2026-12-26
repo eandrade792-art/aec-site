@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprovação de orçamento – AEC Meus Orçamentos</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111;background:#F5F3EE}
+header{background:#0B1F3A;color:#F5F3EE;padding:16px 20px;border-bottom:4px solid #C89B3C}header b{color:#C89B3C;font-size:22px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.c{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.emp{display:flex;gap:12px;align-items:center}.emp img{max-width:90px;max-height:56px;object-fit:contain}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 8px}.m{color:#5f5f5f;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:6px 0}td{padding:6px 4px;border-bottom:1px solid #eee;font-size:15px}td.r{text-align:right;white-space:nowrap;font-weight:600}
+.lab{font-weight:700;color:#5f5f5f;font-size:13px;margin-top:10px;text-transform:uppercase;letter-spacing:.5px}
+.tot{display:flex;justify-content:space-between;color:#fff;border-radius:10px;padding:12px 14px;font-weight:800;font-size:18px;margin-top:10px}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.ok{background:#e3f3ea;color:#1F7A4D}.er{background:#fde8e8;color:#a32020}.al{background:#fff4d6;color:#7a5600}
+label{display:block;font-weight:600;margin:10px 0 4px}input,textarea{width:100%;font:inherit;padding:10px;border:1px solid #ccc;border-radius:8px}
+#pad{width:100%;aspect-ratio:3/1;background:#fff;border:2px dashed #0B1F3A;border-radius:10px;touch-action:none;display:block}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 16px;width:100%;margin-top:10px;cursor:pointer}
+.pri{color:#fff}.sec{background:#fff;border:1.5px solid #0B1F3A;color:#0B1F3A}.lnk{background:none;color:#0B1F3A;text-decoration:underline;width:auto;padding:4px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}.chk input{width:22px;height:22px;flex:none}
+.aviso{font-size:12px;color:#5f5f5f;margin-top:10px}.rub{max-width:300px}
+footer{text-align:center;font-size:12px;color:#5f5f5f;padding:20px}
+@media print{header,footer,.np{display:none!important}body{background:#fff}.c{box-shadow:none;padding:6px 0;margin:6px 0}main{padding:0}}
+</style></head><body>
+<header><b>AEC</b> Meus Orçamentos</header>
+<main id="app"><div class="c">Carregando…</div></main>
+<footer>AEC – Andrade Excelência Condominial · CNPJ 48.883.542/0001-86 · <a href="../termos.html">Termos de Uso</a> · <a href="../privacidade.html">Privacidade</a></footer>
+<script>
+(function(){
+var URL_SB='https://udetxmkovmelqxvzvpbb.supabase.co', CHAVE='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVkZXR4bWtvdm1lbHF4dnp2cGJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMDg3OTEsImV4cCI6MjExMTY4NDc5MX0.v1r0wowC_EPvrtaahzrSesVLoKU-eZ_0_7-icx9ncho';
+var app=document.getElementById('app');
+var t=new URLSearchParams(location.search).get('t')||'';
+var CAM=/^[MLml0-9 .,-]+$/;
+function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else if(k==='style')e.setAttribute('style',attrs[k]);else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){if(c)e.appendChild(c);});return e;}
+function real(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function num(v){var s=String(v==null?'':v).replace(/[^\d,.-]/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');var n=parseFloat(s);return isNaN(n)?0:n;}
+function dh(iso){if(!iso)return '';var d=new Date(iso);return d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function cor(c){return /^#[0-9a-f]{6}$/i.test(c||'')?c:'#0B1F3A';}
+var ERROS={link_invalido:'Este link não é mais válido. Peça à empresa para enviar de novo.',documento_aprovado:'Este documento já foi aprovado.',nome_invalido:'Informe o nome completo de quem está aprovando.',assinatura_invalida:'Faça a rubrica no quadro antes de aprovar.'};
+function rpc(fn,body){return fetch(URL_SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:CHAVE,Authorization:'Bearer '+CHAVE},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok){var m=(j&&j.message)||'';for(var k in ERROS)if(m.indexOf(k)>=0)throw new Error(ERROS[k]);throw new Error('Não foi possível concluir. Tente de novo.');}return j;});});}
+function svgRubrica(c,w){if(!c||!CAM.test(c))return null;var ns='http://www.w3.org/2000/svg';var s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 600 200');s.setAttribute('class','rub');s.setAttribute('width',w||'100%');var p=document.createElementNS(ns,'path');p.setAttribute('d',c);p.setAttribute('stroke','#0B1F3A');p.setAttribute('stroke-width','4');p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.appendChild(p);return s;}
+function erro(msg){app.innerHTML='';app.appendChild(el('div',{class:'c'},[el('h2',{text:'Link de aprovação'}),el('p',{text:msg})]));}
+if(!/^[0-9a-f-]{36}$/i.test(t)){erro('Link incompleto. Abra o link completo que a empresa enviou.');return;}
+function carregar(){rpc('documento_publico',{p_token:t}).then(function(d){if(!d){erro('Este link não é mais válido. A empresa pode ter alterado o documento; peça para enviar de novo.');return;}mostrar(d);}).catch(function(e){erro(e.message);});}
+function itens(titulo,l){l=(l||[]).filter(function(i){return (i.descricao||'').trim()||num(i.valor);});if(!l.length)return null;var tb=el('table');l.forEach(function(i){tb.appendChild(el('tr',{},[el('td',{text:i.descricao||''}),el('td',{class:'r',text:real(num(i.valor))})]));});return el('div',{},[el('div',{class:'lab',text:titulo}),tb]);}
+function mostrar(d){
+  var p=d.prestador||{},k=cor(p.cor),os=d.tipo==='os',nomeDoc=os?'ordem de serviço':'orçamento';
+  document.title=(os?'OS':'Orçamento')+' nº '+d.numero+' – '+(p.nome_fantasia||'');
+  app.innerHTML='';
+  var logo=p.logo_path?el('img',{src:URL_SB+'/storage/v1/object/public/logos/'+encodeURI(p.logo_path),alt:''}):null;
+  var st=d.aprovacao==='aprovado'?el('span',{class:'tag ok',text:'Aprovado'}):d.aprovacao==='recusado'?el('span',{class:'tag er',text:'Não aprovado'}):el('span',{class:'tag al',text:'Aguardando sua aprovação'});
+  app.appendChild(el('div',{class:'c',style:'border-top:5px solid '+k},[el('div',{class:'emp'},[logo,el('div',{},[el('h1',{text:p.nome_fantasia||'',style:'color:'+k}),el('div',{class:'m',text:[p.razao_social,p.cnpj&&('CNPJ '+p.cnpj),[p.cidade,p.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ')}),el('div',{class:'m',text:[p.telefone,p.whatsapp&&('WhatsApp '+p.whatsapp),p.email].filter(Boolean).join(' · ')})])]),el('p',{},[st])]));
+  var c=d.cliente||{};
+  var corpo=el('div',{class:'c'},[el('h2',{text:(os?'Ordem de serviço':'Orçamento')+' nº '+d.numero+' – '+(d.titulo||'')}),
+    el('div',{class:'m',text:'Cliente: '+([c.condominio,c.nome].filter(Boolean).join(' – ')||'—')}),
+    d.servico?el('p',{text:d.servico}):null,itens('Mão de obra',d.mao_obra),itens('Peças',d.pecas),
+    el('div',{class:'tot',style:'background:'+k},[el('span',{text:'TOTAL'}),el('span',{text:real(d.total)})]),
+    d.prazo?el('p',{class:'m',text:'Prazo de execução: '+d.prazo}):null,(!os&&d.validade)?el('p',{class:'m',text:'Validade da proposta: '+d.validade}):null,
+    d.garantia?el('p',{class:'m',text:'Garantia: '+d.garantia}):null,d.observacoes?el('p',{class:'m',text:'Observações: '+d.observacoes}):null,
+    el('p',{class:'m',text:'Documento emitido por '+(p.nome_fantasia||'a empresa')+', responsável pelo seu conteúdo. Enviado em '+dh(d.enviado_em)+'.'})]);
+  app.appendChild(corpo);
+  if(d.aprovacao==='aprovado'){
+    app.appendChild(el('div',{class:'c',style:'border:2px solid '+k},[el('h2',{text:'✓ Aprovado'}),el('p',{text:(d.aprovacao_nome||'')+' aprovou este '+nomeDoc+' em '+dh(d.aprovacao_em)+'.'}),svgRubrica(d.assinatura,'260'),
+      el('p',{class:'aviso',text:'A rubrica registra a concordância de quem aprovou, com nome, data e hora. O app não confere identidade nem garante a autenticidade da assinatura.'}),
+      el('button',{class:'pri np',style:'background:'+k,type:'button',text:'Salvar em PDF ou imprimir'})]));
+    app.querySelector('button.np').onclick=function(){window.print();};return;
+  }
+  if(d.aprovacao==='recusado'){app.appendChild(el('div',{class:'c'},[el('h2',{text:'Não aprovado'}),el('p',{text:'Registrado em '+dh(d.aprovacao_em)+(d.recusa_motivo?(' — '+d.recusa_motivo):'')+'. Se a empresa ajustar e enviar de novo, você recebe um novo link.'})]));return;}
+  formulario(d,k,nomeDoc);
+}
+function formulario(d,k,nomeDoc){
+  var nome=el('input',{id:'nome',maxlength:'120',autocomplete:'name'});
+  var pad=el('canvas',{id:'pad',width:'1200',height:'400','aria-label':'Quadro para rubrica'});
+  var chk=el('input',{type:'checkbox',id:'ok'});
+  var bA=el('button',{class:'pri',type:'button',style:'background:'+k,text:'Aprovar'}),bR=el('button',{class:'sec',type:'button',text:'Não aprovar'}),bL=el('button',{class:'lnk',type:'button',text:'Limpar rubrica'});
+  var msg=el('p',{class:'m',style:'color:#a32020'});
+  var box=el('div',{class:'c np',style:'border-top:5px solid '+k},[el('h2',{text:'Aprovar com rubrica'}),el('label',{for:'nome',text:'Nome completo de quem aprova'}),nome,
+    el('label',{text:'Rubrica (use o dedo ou o mouse)'}),pad,bL,
+    el('label',{class:'chk'},[chk,el('span',{text:'Li e concordo com este '+nomeDoc+' de '+real(d.total)+' e autorizo a execução nas condições acima.'})]),
+    msg,bA,bR,el('p',{class:'aviso',text:'A rubrica registra apenas a concordância de quem aprovou, com nome, data e hora. Ela não é assinatura digital: o app não confere identidade nem garante a autenticidade da assinatura. O pagamento e a execução são combinados direto com a empresa.'})]);
+  app.appendChild(box);
+  var ctx=pad.getContext('2d');ctx.lineWidth=8;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0B1F3A';
+  function guia(){ctx.save();ctx.strokeStyle='#d6d1c4';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(60,320);ctx.lineTo(1140,320);ctx.stroke();ctx.restore();}guia();
+  var tracos=[],atual='',ult=null,des=false;
+  function pt(e){var r=pad.getBoundingClientRect();return {x:Math.max(0,Math.min(600,Math.round((e.clientX-r.left)/r.width*600))),y:Math.max(0,Math.min(200,Math.round((e.clientY-r.top)/r.height*200)))};}
+  pad.addEventListener('pointerdown',function(e){e.preventDefault();pad.setPointerCapture(e.pointerId);des=true;var p=pt(e);atual='M'+p.x+' '+p.y;ult=p;ctx.beginPath();ctx.moveTo(p.x*2,p.y*2);});
+  pad.addEventListener('pointermove',function(e){if(!des)return;var p=pt(e);if(Math.abs(p.x-ult.x)+Math.abs(p.y-ult.y)<3)return;atual+=' L'+p.x+' '+p.y;ctx.lineTo(p.x*2,p.y*2);ctx.stroke();ult=p;});
+  function fim(){if(!des)return;des=false;if(atual.indexOf('L')<0){atual+=' L'+(ult.x+1)+' '+ult.y;ctx.lineTo(ult.x*2+2,ult.y*2);ctx.stroke();}tracos.push(atual);atual='';}
+  pad.addEventListener('pointerup',fim);pad.addEventListener('pointercancel',fim);
+  bL.onclick=function(){tracos=[];ctx.clearRect(0,0,1200,400);guia();};
+  bA.onclick=function(){
+    msg.textContent='';var n=nome.value.trim(),c=tracos.join(' ');
+    if(n.length<3){msg.textContent='Informe o nome completo de quem está aprovando.';return;}
+    if(!tracos.length){msg.textContent='Faça a rubrica no quadro.';return;}
+    if(c.length>19000){msg.textContent='Rubrica muito longa. Limpe e faça uma rubrica mais simples.';return;}
+    if(!chk.checked){msg.textContent='Marque a confirmação de que concorda com o documento.';return;}
+    bA.disabled=true;bA.textContent='Enviando…';
+    rpc('aprovar_documento',{p_token:t,p_nome:n,p_assinatura:c}).then(mostrar).catch(function(e){msg.textContent=e.message;bA.disabled=false;bA.textContent='Aprovar';});
+  };
+  bR.onclick=function(){
+    var m=window.prompt('Não aprovar este '+nomeDoc+'? Se quiser, informe o motivo (a empresa verá):','');
+    if(m===null)return;bR.disabled=true;
+    rpc('recusar_documento',{p_token:t,p_motivo:m.trim()||null}).then(mostrar).catch(function(e){msg.textContent=e.message;bR.disabled=false;});
+  };
+}
+carregar();
+})();
+</script></body></html>
