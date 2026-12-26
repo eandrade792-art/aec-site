@@ -19,8 +19,10 @@ button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 16p
 .pri{color:#fff}.sec{background:#fff;border:1.5px solid #0B1F3A;color:#0B1F3A}.lnk{background:none;color:#0B1F3A;text-decoration:underline;width:auto;padding:4px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}.chk input{width:22px;height:22px;flex:none}
 .aviso{font-size:12px;color:#5f5f5f;margin-top:10px}.rub{max-width:300px}
+.fts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fts figure{margin:0}.fts img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid #e5e5e5;cursor:zoom-in}.fts figcaption{text-align:center;font-size:12px;color:#5f5f5f}
+@media (max-width:480px){.fts{grid-template-columns:repeat(2,1fr)}}
 footer{text-align:center;font-size:12px;color:#5f5f5f;padding:20px}
-@media print{header,footer,.np{display:none!important}body{background:#fff}.c{box-shadow:none;padding:6px 0;margin:6px 0}main{padding:0}}
+@media print{.fts img{height:150px;aspect-ratio:auto;cursor:auto}.fts{break-inside:avoid}header,footer,.np{display:none!important}body{background:#fff}.c{box-shadow:none;padding:6px 0;margin:6px 0}main{padding:0}}
 </style></head><body>
 <header><b>AEC</b> Meus Orçamentos</header>
 <main id="app"><div class="c">Carregando…</div></main>
@@ -42,6 +44,16 @@ function svgRubrica(c,w){if(!c||!CAM.test(c))return null;var ns='http://www.w3.o
 function erro(msg){app.innerHTML='';app.appendChild(el('div',{class:'c'},[el('h2',{text:'Link de aprovação'}),el('p',{text:msg})]));}
 if(!/^[0-9a-f-]{36}$/i.test(t)){erro('Link incompleto. Abra o link completo que a empresa enviou.');return;}
 function carregar(){rpc('documento_publico',{p_token:t}).then(function(d){if(!d){erro('Este link não é mais válido. A empresa pode ter alterado o documento; peça para enviar de novo.');return;}mostrar(d);}).catch(function(e){erro(e.message);});}
+function fotos(caixa){
+  fetch(URL_SB+'/functions/v1/fotos-documento',{method:'POST',headers:{'Content-Type':'application/json',apikey:CHAVE,Authorization:'Bearer '+CHAVE},body:JSON.stringify({token:t})})
+    .then(function(r){return r.ok?r.json():{fotos:[]};}).then(function(j){
+      var l=(j&&j.fotos)||[];caixa.removeChild(caixa.lastChild);
+      if(!l.length){caixa.appendChild(el('p',{class:'m',text:'Não foi possível carregar as fotos agora. Atualize a página para tentar de novo.'}));return;}
+      var g=el('div',{class:'fts'});
+      l.forEach(function(f){if(!/^https:\/\//.test(f.url||''))return;var im=el('img',{src:f.url,alt:f.legenda||'',loading:'lazy'});im.onclick=function(){window.open(f.url,'_blank','noopener');};g.appendChild(el('figure',{},[im,el('figcaption',{text:f.legenda||''})]));});
+      caixa.appendChild(g);
+    }).catch(function(){caixa.removeChild(caixa.lastChild);caixa.appendChild(el('p',{class:'m',text:'Não foi possível carregar as fotos agora. Atualize a página para tentar de novo.'}));});
+}
 function itens(titulo,l){l=(l||[]).filter(function(i){return (i.descricao||'').trim()||num(i.valor);});if(!l.length)return null;var tb=el('table');l.forEach(function(i){tb.appendChild(el('tr',{},[el('td',{text:i.descricao||''}),el('td',{class:'r',text:real(num(i.valor))})]));});return el('div',{},[el('div',{class:'lab',text:titulo}),tb]);}
 function mostrar(d){
   var p=d.prestador||{},k=cor(p.cor),os=d.tipo==='os',nomeDoc=os?'ordem de serviço':'orçamento';
@@ -59,6 +71,11 @@ function mostrar(d){
     d.garantia?el('p',{class:'m',text:'Garantia: '+d.garantia}):null,d.observacoes?el('p',{class:'m',text:'Observações: '+d.observacoes}):null,
     el('p',{class:'m',text:'Documento emitido por '+(p.nome_fantasia||'a empresa')+', responsável pelo seu conteúdo. Enviado em '+dh(d.enviado_em)+'.'})]);
   app.appendChild(corpo);
+  if((d.fotos||[]).length){
+    var caixaF=el('div',{class:'c'},[el('h2',{text:os?'Fotos do serviço':'Fotos'}),el('p',{class:'m',text:'Carregando fotos…'})]);
+    app.appendChild(caixaF);
+    fotos(caixaF);
+  }
   if(d.aprovacao==='aprovado'){
     app.appendChild(el('div',{class:'c',style:'border:2px solid '+k},[el('h2',{text:'✓ Aprovado'}),el('p',{text:(d.aprovacao_nome||'')+' aprovou este '+nomeDoc+' em '+dh(d.aprovacao_em)+'.'}),svgRubrica(d.assinatura,'260'),
       el('p',{class:'aviso',text:'A rubrica registra a concordância de quem aprovou, com nome, data e hora. O app não confere identidade nem garante a autenticidade da assinatura.'}),
