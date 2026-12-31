@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Ferramentas SIEC · Semana 4</title>
+<style>
+:root{--navy:#0B1F3A;--navy2:#132B4F;--ouro:#C89B3C;--ouro2:#E0BC6B;--gelo:#F5F3EE;--texto:#1D2B40;--suave:#526077;--linha:#D9D3C5;--papel:#FFFDF8;--ouroesc:#80590F}
+*{box-sizing:border-box}body{margin:0;background:var(--gelo);color:var(--texto);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:var(--gelo);border-bottom:5px solid var(--ouro)}
+.w{max-width:920px;margin:0 auto;padding-left:18px;padding-right:18px}
+header .w{padding-top:26px;padding-bottom:22px}header b{color:var(--ouro);font-size:26px}header h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:10px 0 6px}header p{margin:0;color:#D5DBE6;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--navy2)}nav .w{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav button{flex:0 0 auto;border:0;border-radius:8px;background:transparent;color:#E6EAF1;font:600 16px/1.2 inherit;font-family:inherit;padding:12px 14px;min-height:44px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ouro);color:var(--navy)}
+main{padding-top:26px;padding-bottom:70px}h2{color:var(--navy);font-size:26px;margin:0 0 6px;line-height:1.25}.intro{margin:0 0 22px;color:var(--suave);max-width:66ch}
+.card{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 4px;color:var(--navy);font-size:19px}.dica{margin:0 0 12px;color:var(--suave);font-size:16px}
+label{display:block;font-weight:600;margin:12px 0 5px}input[type=text],input[type=date],textarea,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #A9B0BC;border-radius:9px;padding:11px 12px}
+textarea{min-height:84px;resize:vertical}:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.par{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}.par:last-child{border:0}.par .r{text-align:right}
+.esc{display:flex;gap:4px}.esc label{margin:0;cursor:pointer}.esc input{position:absolute;opacity:0}.esc span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #A9B0BC;font-weight:700;background:#fff}
+.esc input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--ouro2)}.esc input:focus-visible+span{outline:3px solid var(--ouro);outline-offset:2px}
+@media(max-width:640px){.par{grid-template-columns:1fr 1fr;gap:8px}.par .esc{grid-column:1/-1;grid-row:2;justify-content:space-between}}
+.res{background:var(--navy);color:var(--gelo);border-radius:14px;padding:18px 20px;margin-bottom:16px}.res b{color:var(--ouro2)}.res p{margin:4px 0}
+.sel{display:inline-block;margin-top:10px;border-radius:8px;padding:7px 12px;font-weight:700;background:#E9E4D7;color:var(--navy)}.sel.q1{background:#9C2B1B;color:#fff}.sel.q2{background:var(--navy);color:var(--ouro2)}.sel.q3{background:var(--ouro2);color:var(--navy)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.bt{border:0;border-radius:10px;padding:13px 18px;min-height:48px;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer;background:var(--navy);color:var(--gelo)}.bt.o{background:var(--ouro);color:var(--navy)}.bt.s{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.aviso{font-size:15px;color:var(--suave);margin-top:18px}#msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s}#msg.on{opacity:1}
+[hidden]{display:none!important}.imp{display:none}
+@media print{nav,.acoes,.aviso,#msg{display:none!important}body{background:#fff;font-size:12pt}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.res,.sel,.esc span{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}textarea,input,select{border:0!important;border-bottom:1px solid #999!important;border-radius:0!important;padding:4px 0!important}textarea{display:none}.imp{display:block;white-space:pre-wrap;border-bottom:1px solid #999;min-height:22px}@page{margin:14mm}}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0;padding:10px 0;min-height:44px;cursor:pointer}.chk input{flex:0 0 auto;width:24px;height:24px;margin:1px 0 0;accent-color:var(--navy)}header a{color:var(--ouro2)}
+.vm,.am,.vd{border-left:8px solid #B3261E}.am{border-left-color:#E0A100}.vd{border-left-color:#2E7D32}
+main>section{scroll-margin-top:100vh}.sel.ok{background:var(--navy);color:var(--ouro2)}.sel.fal{background:#9C2B1B;color:#fff}
+</style></head><body>
+<header><div class="w"><b>AEC</b> · Mentoria SIEC<h1>Ferramentas da Semana 4</h1><p>Use com situações reais do seu condomínio. O que você escreve fica salvo neste aparelho, e no final você guarda em PDF. Não escreva o nome nem a unidade de ninguém. <a href="/siec/">Semana 1</a> · <a href="/siec/semana-2/">Semana 2</a> · <a href="/siec/semana-3/">Semana 3</a></p></div></header>
+<nav aria-label="Ferramentas"><div class="w" role="tablist">
+<button role="tab" data-t="niveis">3 Níveis da Escuta</button><button role="tab" data-t="tradutor">Tradutor de Reclamações</button><button role="tab" data-t="eco">Técnica ECO</button><button role="tab" data-t="missao">Missão da semana</button></div></nav>
+<main class="w">
+<div class="card"><div class="g2"><div><label for="nome">Seu nome</label><input type="text" id="nome" data-k="nome" autocomplete="name"></div><div><label for="cond">Condomínio</label><input type="text" id="cond" data-k="cond" placeholder="ou “estudo de caso”"></div></div></div>
+
+<section id="niveis"><h2>3 Níveis da Escuta</h2><p class="intro">Escolha uma reclamação real que você recebeu há pouco tempo e escute de novo, agora em três níveis.</p>
+<div class="card"><h3>Palavras</h3><label for="n1">O que a pessoa disse?</label><p class="dica">Escreva do jeito que ela falou, sem o nome nem a unidade.</p><textarea id="n1" data-k="n1"></textarea></div>
+<div class="card"><h3>Emoção</h3><div><label for="n2">Como ela parecia estar?</label><select id="n2" data-k="n2"><option value="">Escolha</option><option>Raiva</option><option>Frustração</option><option>Medo</option><option>Preocupação</option><option>Cansaço</option><option>Desconfiança</option><option>Sensação de injustiça</option><option>Outra</option></select></div><label for="n3">O que mostrou isso para você?</label><p class="dica">O tom, uma palavra repetida, um gesto.</p><textarea id="n3" data-k="n3"></textarea></div>
+<div class="card"><h3>Interesse</h3><label for="n4">O que ela pode estar tentando proteger ou resolver?</label><p class="dica">É uma hipótese: termine com um ponto de interrogação.</p><textarea id="n4" data-k="n4"></textarea></div>
+<div class="card"><h3>Olhe para você</h3><div><label for="n5">Qual destes comportamentos é o seu?</label><select id="n5" data-k="n5"><option value="">Escolha</option><option>Corrigir na hora</option><option>Dar conselho cedo demais</option><option>Contar a minha própria história</option><option>Minimizar</option><option>Interrogar</option></select></div><label for="n6">Como isso apareceu nessa conversa?</label><textarea id="n6" data-k="n6"></textarea></div>
+<div class="res" id="nres" aria-live="polite"></div></section>
+
+<section id="tradutor" hidden><h2>Tradutor de Reclamações</h2><p class="intro">Escolha três reclamações reais. Em cada uma, separe o fato da interpretação, descubra o interesse e prepare uma pergunta.</p>
+<div class="card"><h3>Banco de Perguntas SIEC</h3><ul><li>“O que aconteceu, desde o início?”</li><li>“Qual foi o maior impacto para você?”</li><li>“O que não pode continuar acontecendo?”</li><li>“Qual seria uma solução aceitável?”</li><li>“O que mostraria para você que o problema está sendo tratado?”</li></ul><p class="dica">Faça uma de cada vez e escute a resposta até o fim.</p></div>
+<div class="res" id="tres" aria-live="polite"></div>
+<div class="card inc" data-n="1"><h3>Reclamação 1</h3>
+<label for="ta1">O que a pessoa disse?</label><p class="dica">Do jeito que ela falou, sem o nome nem a unidade.</p><textarea id="ta1" data-k="ta1"></textarea><label for="tf1">O fato: o que aconteceu?</label><p class="dica">Só o que dá para verificar.</p><textarea id="tf1" data-k="tf1"></textarea><label for="ti1">A interpretação: o que é opinião ou rótulo?</label><textarea id="ti1" data-k="ti1"></textarea>
+<div class="g2"><div><label for="tp1">A posição: o que ela diz que quer?</label><textarea id="tp1" data-k="tp1"></textarea></div><div><label for="tt1">O interesse possível: qual é o motivo?</label><p class="dica">É uma hipótese.</p><textarea id="tt1" data-k="tt1"></textarea></div></div>
+<label for="tq1">A pergunta aberta para confirmar</label><p class="dica">Uma que não dê para responder só com sim ou não.</p><textarea id="tq1" data-k="tq1"></textarea><span class="sel" hidden></span></div>
+<div class="card inc" data-n="2"><h3>Reclamação 2</h3>
+<label for="ta2">O que a pessoa disse?</label><p class="dica">Do jeito que ela falou, sem o nome nem a unidade.</p><textarea id="ta2" data-k="ta2"></textarea><label for="tf2">O fato: o que aconteceu?</label><p class="dica">Só o que dá para verificar.</p><textarea id="tf2" data-k="tf2"></textarea><label for="ti2">A interpretação: o que é opinião ou rótulo?</label><textarea id="ti2" data-k="ti2"></textarea>
+<div class="g2"><div><label for="tp2">A posição: o que ela diz que quer?</label><textarea id="tp2" data-k="tp2"></textarea></div><div><label for="tt2">O interesse possível: qual é o motivo?</label><p class="dica">É uma hipótese.</p><textarea id="tt2" data-k="tt2"></textarea></div></div>
+<label for="tq2">A pergunta aberta para confirmar</label><p class="dica">Uma que não dê para responder só com sim ou não.</p><textarea id="tq2" data-k="tq2"></textarea><span class="sel" hidden></span></div>
+<div class="card inc" data-n="3"><h3>Reclamação 3</h3>
+<label for="ta3">O que a pessoa disse?</label><p class="dica">Do jeito que ela falou, sem o nome nem a unidade.</p><textarea id="ta3" data-k="ta3"></textarea><label for="tf3">O fato: o que aconteceu?</label><p class="dica">Só o que dá para verificar.</p><textarea id="tf3" data-k="tf3"></textarea><label for="ti3">A interpretação: o que é opinião ou rótulo?</label><textarea id="ti3" data-k="ti3"></textarea>
+<div class="g2"><div><label for="tp3">A posição: o que ela diz que quer?</label><textarea id="tp3" data-k="tp3"></textarea></div><div><label for="tt3">O interesse possível: qual é o motivo?</label><p class="dica">É uma hipótese.</p><textarea id="tt3" data-k="tt3"></textarea></div></div>
+<label for="tq3">A pergunta aberta para confirmar</label><p class="dica">Uma que não dê para responder só com sim ou não.</p><textarea id="tq3" data-k="tq3"></textarea><span class="sel" hidden></span></div></section>
+
+<section id="eco" hidden><h2>Técnica ECO</h2><p class="intro">Escute, confirme e só então oriente. Prepare aqui uma conversa que você precisa ter.</p>
+<div class="card"><h3>E: Escute</h3><label for="e0">Qual é a situação?</label><textarea id="e0" data-k="e0"></textarea><div><label for="e1">Com que pergunta você vai abrir a conversa?</label><input type="text" id="e1" data-k="e1" placeholder="Conte para mim o que aconteceu, desde o início."></div><label for="e2">O que você descobriu, ou o que ainda precisa descobrir?</label><p class="dica">O fato, a emoção e o interesse.</p><textarea id="e2" data-k="e2"></textarea></div>
+<div class="card"><h3>C: Confirme</h3><label for="e3">Como você vai devolver o que entendeu?</label><p class="dica">Com as suas palavras, e terminando com “é isso?”.</p><textarea id="e3" data-k="e3"></textarea><label for="e4">O que você pode validar, sem concordar?</label><p class="dica">Exemplo: “Entendo que esse valor preocupe.”</p><textarea id="e4" data-k="e4"></textarea></div>
+<div class="card"><h3>O: Oriente</h3><label for="e5">Que regra ou limite você precisa explicar?</label><textarea id="e5" data-k="e5"></textarea><label for="e6">Qual é o próximo passo?</label><p class="dica">Prometa o retorno, não o resultado.</p><textarea id="e6" data-k="e6"></textarea><div class="g2"><div><label for="e7">Dia do retorno</label><input type="date" id="e7" data-k="e7"></div><div><label for="e8">Horário do retorno</label><input type="text" id="e8" data-k="e8" placeholder="Até as 18h"></div></div></div>
+<div class="res" id="eres" aria-live="polite"></div><p class="dica">Se houver risco para alguém, como uma briga ou um incêndio, aja primeiro e converse depois.</p></section>
+
+<section id="missao" hidden><h2>Missão da semana</h2><p class="intro">Escolha uma conversa real desta semana, com um morador, um conselheiro ou um funcionário. Não escreva o nome nem a unidade de ninguém.</p>
+<div class="card"><div class="g2"><div><label for="m0">Com quem foi a conversa?</label><select id="m0" data-k="m0"><option value="">Escolha</option><option>Morador</option><option>Conselheiro</option><option>Funcionário</option><option>Outra pessoa</option></select></div><div><label for="m1">Data</label><input type="date" id="m1" data-k="m1"></div></div><label for="m2">Qual era o assunto?</label><textarea id="m2" data-k="m2"></textarea></div>
+<div class="card"><h3>O que você fez</h3><label class="chk" for="c1"><input type="checkbox" id="c1" data-k="c1" value="Sim"><span>Não dei a solução nos primeiros minutos.</span></label><label class="chk" for="c2"><input type="checkbox" id="c2" data-k="c2" value="Sim"><span>Fiz pelo menos três perguntas abertas.</span></label><label class="chk" for="c3"><input type="checkbox" id="c3" data-k="c3" value="Sim"><span>Confirmei o que entendi e perguntei “é isso?”.</span></label><label class="chk" for="c4"><input type="checkbox" id="c4" data-k="c4" value="Sim"><span>Validei o que era possível, sem concordar com tudo.</span></label><label class="chk" for="c5"><input type="checkbox" id="c5" data-k="c5" value="Sim"><span>Só então orientei, com dia e hora para o retorno.</span></label></div>
+<div class="card"><h3>As suas três perguntas</h3><div><label for="p1">Primeira pergunta</label><input type="text" id="p1" data-k="p1"></div><div><label for="p2">Segunda pergunta</label><input type="text" id="p2" data-k="p2"></div><div><label for="p3">Terceira pergunta</label><input type="text" id="p3" data-k="p3"></div></div>
+<div class="card"><h3>Para o nosso encontro</h3><label for="m3">O que eu descobri que não teria descoberto se tivesse respondido na hora?</label><textarea id="m3" data-k="m3"></textarea><label for="m4">O que eu faria diferente na próxima conversa?</label><textarea id="m4" data-k="m4"></textarea></div>
+<div class="res" id="mres" aria-live="polite"></div></section>
+
+<div class="acoes"><button class="bt o" id="pdf">Salvar em PDF</button><button class="bt" id="mail">Enviar ao mentor por e-mail</button><button class="bt s" id="copiar">Copiar respostas</button><button class="bt s" id="limpar">Limpar esta ferramenta</button></div>
+<p class="aviso">Suas respostas não são enviadas para nenhum lugar, a não ser que você mesmo envie. Não escreva nome, unidade, CPF nem telefone de ninguém. Conteúdo educativo; em caso de dúvida jurídica ou técnica, consulte um profissional.</p>
+</main><div id="msg" role="status"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$$('textarea').forEach(t=>{const d=document.createElement('div');d.className='imp';t.after(d)});
+const K='siec-s4';let S={};try{S=JSON.parse(localStorage.getItem(K))||{};const a=JSON.parse(localStorage.getItem('siec-s1'))||{};['nome','cond'].forEach(k=>{if(S[k]===undefined&&a[k])S[k]=a[k]})}catch(e){}
+const campos=()=>$$('[data-k]');
+const por=()=>campos().forEach(c=>{const v=S[c.dataset.k]??'';if(c.type==='checkbox')c.checked=v==='Sim';else c.value=v});
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const tem=k=>(S[k]||'').trim();
+const selo=(d,c,t)=>{const e=$('.sel',d);e.hidden=!t;e.className='sel '+c;e.textContent=t||''};
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const falta=n=>n===1?'Falta 1 resposta':'Faltam '+n+' respostas';
+function calc(){
+ $$('textarea').forEach(t=>t.nextElementSibling.textContent=t.value);
+ const res=(id,t,x)=>$(id).innerHTML='<p><b>'+t+'</b></p><p>'+x+'</p>',vaz=ks=>ks.filter(k=>!tem(k)).length;
+ const nk=['n1','n2','n3','n4','n5','n6'],nf=vaz(nk);
+ res('#nres','Sua escuta',nf===6?'Comece pelas palavras. O resultado aparece aqui.':nf?falta(nf)+'.':!tem('n4').includes('?')?'Quase pronto. O interesse é uma hipótese: termine com um ponto de interrogação.':'Três níveis completos. Agora falta confirmar: que pergunta você faria para essa pessoa?');
+ let ok=0,ini=0;
+ $$('#tradutor .inc').forEach(d=>{const n=d.dataset.n,ks=['ta','tf','ti','tp','tt','tq'].map(x=>x+n),f=vaz(ks);if(f===6)return selo(d,'','');ini++;if(f)selo(d,'q4',falta(f));else if(!tem('tq'+n).includes('?'))selo(d,'q4','Escreva a pergunta com um ponto de interrogação');else{ok++;selo(d,'ok','Reclamação traduzida')}});
+ res('#tres','Seu Tradutor',ini?ok+' de 3 reclamações traduzidas.'+(ok===3?' Escolha uma e faça a pergunta de verdade.':''):'Comece pela primeira reclamação. O resultado aparece aqui.');
+ const ek=['e0','e1','e2','e3','e4','e5','e6','e7','e8'],ef=[['Escute',['e0','e1','e2']],['Confirme',['e3','e4']],['Oriente',['e5','e6','e7','e8']]].filter(([,k])=>vaz(k)).map(x=>x[0]);
+ res('#eres','Sua conversa',vaz(ek)===9?'Comece pelo E. O resultado aparece aqui.':ef.length?'Falta completar: '+ef.join(', ')+'.':'ECO pronto. Leia em voz alta: você confirma antes de orientar?');
+ const c=['c1','c2','c3','c4','c5'].filter(tem).length,mk=['m0','m1','m2','p1','p2','p3','m3','m4'],mf=vaz(mk);
+ res('#mres','Sua missão',mf===8&&!c?'Preencha depois da conversa, no mesmo dia.':c+' de 5 passos feitos. '+(mf?falta(mf)+'.':c<5?'Registro completo. O que faltou é o treino da próxima conversa.':'Missão completa. Guarde em PDF e leve para o nosso encontro.'));
+}
+document.addEventListener('input',e=>{const c=e.target,k=c.dataset?.k;if(!k)return;S[k]=c.type==='checkbox'?(c.checked?'Sim':''):c.value;guarda();calc()});
+const abre=t=>{$$('main>section').forEach(s=>s.hidden=s.id!==t);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));const b=$('nav [aria-selected=true]'),w=$('nav .w');w.scrollLeft=b.offsetLeft-(w.clientWidth-b.offsetWidth)/2};
+$$('nav button').forEach(b=>b.onclick=()=>{abre(b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}scrollTo(0,0)});
+const atual=()=>$('main>section:not([hidden])');
+const msg=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2600)};
+function texto(){const s=atual(),L=[$('h2',s).textContent,'Nome: '+(S.nome||''),'Condomínio: '+(S.cond||''),''];
+ $$('[data-k]',s).forEach(c=>{if(c.type==='checkbox'?!c.checked:!c.value)return;const card=c.closest('.inc');const l=$('label[for="'+c.id+'"]').textContent.trim();L.push((card?'['+card.dataset.n+'] ':'')+l+(/[?:.]$/.test(l)?' ':': ')+(c.type==='date'?c.value.split('-').reverse().join('/'):c.value))});
+ const r=$('.res',s);if(r)L.push('',r.innerText);return L.join('\n')}
+$('#pdf').onclick=()=>{calc();print()};
+$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto());msg('Respostas copiadas')}catch(e){msg('Não foi possível copiar. Use Salvar em PDF.')}};
+$('#mail').onclick=()=>{const t=texto();location.href='mailto:contato@aeccondominial.com.br?subject='+encodeURIComponent('Mentoria SIEC · Semana 4 · '+$('h2',atual()).textContent+(S.nome?' · '+S.nome:''))+'&body='+encodeURIComponent(t.length>1800?t.slice(0,1700)+'\n\n(Texto cortado pelo tamanho. Anexe também o PDF.)':t)};
+let arm=0;$('#limpar').onclick=e=>{const b=e.currentTarget;if(!arm){arm=1;b.textContent='Toque de novo para apagar';setTimeout(()=>{arm=0;b.textContent='Limpar esta ferramenta'},3500);return}arm=0;b.textContent='Limpar esta ferramenta';$$('[data-k]',atual()).forEach(c=>delete S[c.dataset.k]);guarda();por();calc();msg('Ferramenta limpa')};
+const T=['niveis','tradutor','eco','missao'],ir=()=>{const h=location.hash.slice(1);abre(T.includes(h)?h:'niveis')};
+por();calc();ir();addEventListener('hashchange',ir);
+</script><script src="/assets/acesso.js"></script></body></html>
