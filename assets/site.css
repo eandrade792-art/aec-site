@@ -34,6 +34,8 @@ p{margin:0 0 16px}
 .bt.vaz{background:none;color:var(--areia)!important;border-color:#ffffff59}.bt.vaz:hover{border-color:var(--claro);background:none}
 .bt.esc{background:none;color:var(--marinho)!important;border-color:var(--marinho)}.bt.esc:hover{background:var(--marinho);color:#fff!important}
 .acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.menu>a,.menu summary{white-space:nowrap}
+@media(min-width:901px) and (max-width:1120px){.marca span{display:none}.menu{gap:18px}}
 /* abertura */
 .hero{background:var(--marinho);color:#d5dbe5;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--marinho) 38%,#0B1F3Acc 68%,#0B1F3A99),url(img/predio.webp) right center/cover}
@@ -52,6 +54,18 @@ p{margin:0 0 16px}
 section.b{padding:96px 0}
 .sec-areia{background:var(--areia)}
 .intro{max-width:640px;margin:18px 0 0;font-size:18px}
+/* convite: teste de perfil */
+.convite{background:var(--dourado);color:var(--marinho);padding:44px 0}
+.convite .faixa{display:grid;grid-template-columns:1fr auto;gap:28px 64px;align-items:center}
+.convite h2{font-size:clamp(26px,3vw,36px)}
+.convite p{margin:12px 0 0;max-width:640px;font-size:18px}
+.convite .ir{text-align:center}
+.convite .bt{background:var(--marinho);border-color:var(--marinho);color:#fff!important;font-size:18px;padding:17px 34px}
+.convite .bt:hover{background:var(--fundo);border-color:var(--fundo)}
+.convite small{display:block;margin-top:10px;font-size:14px;font-weight:500}
+.convite :focus-visible{outline-color:var(--marinho)}
+@media(max-width:900px){.convite .faixa{grid-template-columns:1fr}.convite .ir{justify-self:start}}
+@media(max-width:600px){.convite{padding:36px 0}.convite .ir,.convite .bt{width:100%}}
 /* serviços */
 .serv{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:start}
 .serv figure{margin:0;position:sticky;top:108px}
